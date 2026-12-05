@@ -27,11 +27,10 @@
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      property="og:image"
-      content="https://rezenn.github.io/BK-s-Wedding-Invitation/preview.jpg"
-    />
+
     <meta name="theme-color" content="#8f0f19" />
     <link
       href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Cormorant+Garamond:wght@500;600&display=swap"
@@ -894,7 +893,6 @@
         })(t0);
       }
       $("#openBtn").onclick = () => {
-        document.documentElement.requestFullscreen?.().catch(() => {});
         startSound();
         $("#openBtn").classList.add("fade");
         $("#winTitle").classList.add("fade");
