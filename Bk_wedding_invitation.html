@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="ne">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Newari Wedding Invitation · Anisha & BK Khadgi</title>
+    <meta name="description" content="You are warmly invited to our wedding." />
+    <meta
+      property="og:title"
+      content="Wedding Invitation · Anisha & BK Khadgi"
+    />
+    <meta
+      property="og:description"
+      content="You are warmly invited to our wedding."
+    />
+    <!-- For Messenger preview image, add: <meta property="og:image" content="https://YOUR-SITE/preview.jpg"> -->
+    <meta name="theme-color" content="#8f0f19" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Cormorant+Garamond:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --red: #9b111c;
+        --red2: #7a0b14;
+        --black: #1a0709;
+        --gold: #e8c26a;
+        --cream: #fbf0d9;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font-family:
+          "Tiro Devanagari Hindi", "Cormorant Garamond", Georgia, serif;
+        background: var(--red2);
+        color: var(--cream);
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
+      body.lock {
+        overflow: hidden;
+        height: 100svh;
+      }
+      .wrap {
+        max-width: 480px;
+        margin: 0 auto;
+        background: var(--red2);
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+      }
+      /* Newari red-and-black border band, like a haku patasi */
+      .band {
+        height: 22px;
+        background-image: url("images/pattern.png"); /* Path to your image */
+        background-size: 160px 22px;
+        background-position: center;
+      }
+      section {
+        padding: 54px 28px;
+        text-align: center;
+        position: relative;
+      }
+      section.alt {
+        background: var(--red2);
+      }
+      .frame {
+        margin: 0 16px;
+        padding: 50px 14px;
+        border: 1px solid var(--gold);
+        outline: 1px solid rgba(106, 232, 163, 0.4);
+        outline-offset: 5px;
+      }
+      .gold {
+        color: var(--gold);
+      }
+      h1 {
+        font-size: clamp(40px, 15vw, 68px);
+        font-size: clamp(40px, min(15vw, 8.5svh), 68px);
+        font-weight: 400;
+        color: var(--gold);
+        line-height: 1.15;
+        text-shadow: 0 3px 18px rgba(0, 0, 0, 0.5);
+      }
+      h2 {
+        font-size: 28px;
+        font-weight: 400;
+        color: var(--gold);
+      }
+      .names {
+        font-size: 34px;
+        font-size: clamp(27px, 8.6vw, 34px);
+        margin: 12px 0;
+        line-height: 1.3;
+      }
+      .amp {
+        color: var(--gold);
+        padding: 0 4px;
+      }
+      .small {
+        font-size: 15px;
+        opacity: 0.92;
+      }
+      .medium {
+        font-size: 18px;
+        opacity: 0.92;
+      }
+      .orn {
+        width: 90px;
+        height: 14px;
+        margin: 16px auto;
+        background: radial-gradient(circle, var(--gold) 0 3px, transparent 4px)
+          center/14px 14px repeat-x;
+        opacity: 0.9;
+      }
+      /* mandala intro */
+      #intro {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 45%, #6d0c14, #1a0709 78%);
+        transition: opacity 1.5s;
+      }
+      #intro.out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .mw {
+        width: min(84vw, 420px);
+        width: min(84vw, 420px, 62svh);
+        aspect-ratio: 1;
+        position: relative;
+        transition: transform 2s cubic-bezier(0.6, 0, 0.2, 1);
+      }
+      .mw.zoom {
+        transform: scale(3.2);
+      }
+      .slow {
+        position: absolute;
+        inset: 0;
+      }
+      .boost {
+        position: absolute;
+        inset: 0;
+      }
+      .mw img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .mw .g {
+        filter: grayscale(1) brightness(0.78) contrast(1.1);
+      }
+      .mw .c {
+        -webkit-mask-image: radial-gradient(
+          circle closest-side,
+          #000 var(--r, -14%),
+          transparent calc(var(--r, -14%) + 14%)
+        );
+        mask-image: radial-gradient(
+          circle closest-side,
+          #000 var(--r, -14%),
+          transparent calc(var(--r, -14%) + 14%)
+        );
+      }
+      .glow {
+        position: absolute;
+        inset: 0%;
+        border-radius: 50%;
+        box-shadow: 0 0 0 rgba(232, 194, 106, 0);
+        transition: box-shadow 1.6s;
+      }
+      .glow.on {
+        box-shadow: 0 0 80px 18px rgba(232, 194, 106, 0.5);
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .frame::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--lotus) center/contain no-repeat;
+        opacity: 0.14;
+        pointer-events: none;
+      }
+      .frame > * {
+        position: relative;
+      }
+      #openBtn {
+        position: fixed;
+        z-index: 60;
+        left: 50%;
+        bottom: 11%;
+        transform: translateX(-50%);
+        background: var(--gold);
+        color: var(--black);
+        border: 0;
+        border-radius: 4px;
+        padding: 14px 30px;
+        font: inherit;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+        animation: pulse 2.2s infinite;
+      }
+      #winTitle {
+        position: fixed;
+        z-index: 60;
+        top: 11%;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: var(--gold);
+        font-size: 30px;
+        pointer-events: none;
+        text-shadow: 0 2px 10px #000;
+      }
+      @keyframes pulse {
+        50% {
+          transform: translateX(-50%) scale(1.06);
+        }
+      }
+      .fade {
+        opacity: 0 !important;
+        pointer-events: none;
+        transition: opacity 0.6s;
+      }
+      /* petals (fade out after first screen) */
+      #sp {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: min(100vw, 480px);
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 40;
+        overflow: hidden;
+        transition: opacity 0.4s;
+      }
+      .pt {
+        position: absolute;
+        top: -26px;
+        width: 13px;
+        height: 17px;
+        border-radius: 80% 0 80% 0;
+        opacity: 0.9;
+        animation: fall linear infinite;
+      }
+      @keyframes fall {
+        0% {
+          transform: translate(0, 0) rotate(0);
+        }
+        50% {
+          transform: translate(var(--dx), 55vh) rotate(200deg);
+        }
+        100% {
+          transform: translate(calc(var(--dx) * -0.6), 112vh) rotate(420deg);
+        }
+      }
+      /* hero */
+      .hero {
+        overflow: hidden;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding-top: 60px;
+        padding-top: clamp(44px, 7svh, 64px);
+        padding-bottom: 230px;
+        padding-bottom: calc(clamp(64px, 21vw, 94px) * 1.95 + 44px);
+      }
+      .hero svg {
+        width: 190px;
+        filter: drop-shadow(0 0 18px rgba(232, 194, 106, 0.35));
+      }
+      .hero > :not(.sk, .hint) {
+        animation: rise 1.3s both;
+      }
+      .hero > *:nth-child(2) {
+        animation-delay: 0.25s;
+      }
+      .hero > *:nth-child(3) {
+        animation-delay: 0.5s;
+      }
+      .hero > *:nth-child(4) {
+        animation-delay: 0.75s;
+      }
+      .hero > *:nth-child(5) {
+        animation-delay: 1s;
+      }
+      body.lock .hero > * {
+        animation-play-state: paused;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(26px);
+        }
+      }
+      /* Ganesh in arch */
+      .gn {
+        width: min(52vw, 205px);
+        width: min(52vw, 205px, 25svh);
+        aspect-ratio: 2/3;
+        border: 5px solid #3a1010;
+        outline: 2px solid var(--gold);
+        border-radius: 110px 110px 6px 6px;
+        overflow: hidden;
+        box-shadow:
+          0 0 44px rgba(232, 194, 106, 0.35),
+          0 12px 30px rgba(0, 0, 0, 0.5);
+      }
+      .gn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      /* sukunda lamps slide in from the sides and are lit */
+      .sk {
+        position: absolute;
+        bottom: 24px;
+        font-size: clamp(64px, 21vw, 94px);
+        width: 1em;
+        opacity: 0;
+        transition:
+          transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+          opacity 1s;
+      }
+      .sk.l {
+        left: 6px;
+        transform: translateX(-150%);
+      }
+      .sk.r {
+        right: 6px;
+        transform: translateX(150%);
+      }
+      .sk.in {
+        opacity: 1;
+        transform: none;
+      }
+      .sk img {
+        width: 100%;
+        display: block;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+      }
+      .fl {
+        position: absolute;
+        left: 49%;
+        top: 58.5%;
+        width: 0;
+        height: 0;
+        opacity: 0;
+      }
+      .sk.in .fl {
+        opacity: 1;
+        transition: opacity 1.4s 2s;
+      }
+      .sk.now,
+      .sk.now .fl {
+        transition: none;
+      }
+      .fl b {
+        position: absolute;
+        left: -1em;
+        top: -1em;
+        width: 2em;
+        height: 2em;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 170, 50, 0.55),
+          rgba(255, 120, 30, 0.16) 45%,
+          transparent 68%
+        );
+        animation: glw 2.2s ease-in-out infinite alternate;
+      }
+      .fl i {
+        position: absolute;
+        left: -0.055em;
+        bottom: 0;
+        width: 0.11em;
+        height: 0.25em;
+        background: radial-gradient(
+          ellipse at 50% 72%,
+          #fffbe0 0 22%,
+          #ffc54a 45%,
+          #ff7a1a 70%,
+          transparent 74%
+        );
+        border-radius: 50% 50% 50% 50%/65% 65% 35% 35%;
+        transform-origin: 50% 100%;
+        animation: flk 0.9s ease-in-out infinite alternate;
+      }
+      @keyframes flk {
+        0% {
+          transform: scale(1, 1) rotate(-2deg);
+        }
+        50% {
+          transform: scale(0.9, 1.12) rotate(2deg);
+        }
+        100% {
+          transform: scale(1.08, 0.94) rotate(-1deg);
+        }
+      }
+      @keyframes glw {
+        from {
+          opacity: 0.65;
+          transform: scale(0.92);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1.06);
+        }
+      }
+      .hint {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        color: var(--gold, #d4af37); /* Fallback gold if variable isn't set */
+        font-size: 28px;
+        line-height: 1;
+        cursor: pointer;
+        user-select: none;
+        animation: bob 1.7s ease-in-out infinite;
+      }
+
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translate(-50%, 0);
+          opacity: 0.75;
+        }
+        50% {
+          transform: translate(-50%, 10px);
+          opacity: 1;
+        }
+      }
+
+      /* photo in carved window frame */
+      .pf {
+        width: 250px;
+        width: min(68vw, 250px);
+        aspect-ratio: 5/6;
+        margin: 0 auto;
+        border: 6px solid #3a1010;
+        outline: 2px solid var(--gold);
+        border-radius: 125px 125px 4px 4px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+        padding: 20px;
+        background: radial-gradient(circle at 50% 30%, #b01c28, #3a0a0e 78%);
+      }
+      .pf.has {
+        padding: 0;
+      }
+      .pf img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+      }
+      /* countdown */
+      .cd {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--gold);
+        margin-top: 18px;
+        background: rgba(0, 0, 0, 0.18);
+      }
+      .cd div {
+        padding: 14px 4px;
+        border-left: 1px solid var(--gold);
+      }
+      .cd div:first-child {
+        border: 0;
+      }
+      .cd b {
+        display: block;
+        font-size: 30px;
+        font-weight: 400;
+        color: var(--gold);
+      }
+      .cd span {
+        font-size: 13px;
+      }
+      /* events */
+      .ev {
+        border: 1px solid var(--gold);
+        padding: 26px 18px;
+        margin-top: 22px;
+        background: rgba(0, 0, 0, 0.2);
+        position: relative;
+      }
+      .ev::before,
+      .ev::after {
+        content: "";
+        position: absolute;
+        top: -11px;
+        background: var(--red2);
+        color: var(--gold);
+        padding: 0 6px;
+        font-size: 14px;
+      }
+      .ev::before {
+        left: 14px;
+      }
+      .ev::after {
+        right: 14px;
+      }
+      .ev h3 {
+        font-size: 26px;
+        font-weight: 400;
+        color: var(--gold);
+      }
+      .ev p {
+        margin-top: 5px;
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 14px;
+        padding: 10px 22px;
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        text-decoration: none;
+        font: inherit;
+        font-size: 16px;
+      }
+      #lang {
+        position: fixed;
+        z-index: 70;
+        top: max(12px, env(safe-area-inset-top));
+        right: 12px;
+        background: var(--black);
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        border-radius: 20px;
+        padding: 6px 14px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 1s;
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      footer {
+        padding: 34px 24px 40px;
+        text-align: center;
+        font-size: 15px;
+        background: var(--black);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition-duration: 0.01s !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="lock">
+    <button id="lang">EN</button>
+    <div id="sp"></div>
+    <div id="intro">
+      <div class="mw">
+        <div class="glow"></div>
+        <div class="slow">
+          <div class="boost">
+            <img class="g mimg" alt="" /><img class="c mimg" alt="" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="winTitle">ज्वजलपा</div>
+    <button id="openBtn"></button>
+    <div class="wrap" id="app"></div>
+
+    <script>
+      /* image files (in the "images" folder). Replace a file, or change its path here. */
+      const MAND = "images/mandala.webp",
+        GANESH = "images/ganesh.webp",
+        LAMP0 = "images/lamp-left.webp",
+        LAMP1 = "images/lamp-right.webp",
+        COUPLE = "images/couple.webp",
+        LOTUS = "images/lotus.webp";
+    </script>
+    <script>
+      /* ============ EDIT YOUR DETAILS HERE ============ */
+      const C = {
+        date: "2027-12-19T3:00:00+05:45", // wedding date & time (Nepal time)
+        music: "audio/Ashta-Lakshmi-Stotram.mp3", // optional: your own song, e.g. "song.mp3" (keep it next to this file). Empty = built-in soft bells
+        photo: "images/couple.webp", // swap this file (or change the path) to change the picture
+        sambat: { en: "Nepal Sambat 1147", ne: "नेपाल सम्वत् ११४७" }, // placeholder, change as needed
+        bride: { en: "Ms. Suruchi Shahi", ne: "सुश्री सुरुचि शाही" },
+        groom: { en: "Mr. BK Khadgi", ne: "श्री बी.के. खड्गी" },
+        brideFam: {
+          en: "Daughter of Mr. Shyam Krishna Shahi & Mrs. Sujana Shahi and Mrs.Nira Shahi",
+          ne: "सुपुत्री श्री श्याम कृष्ण शाही तथा श्रीमती सुजना शाही र श्रीमती निरा शाही को",
+        },
+        groomFam: {
+          en: "Son of Mr. Ram Kumar Khadgi & Mrs. Gayatri Khadgi",
+          ne: "सुपुत्र श्री राम कुमार खड्गी तथा श्रीमती गायत्री खड्गी को",
+        },
+        events: [
+          {
+            title: { en: "Bhoye", ne: "भोज" },
+            date: {
+              en: "Saturday, 19 December 2026",
+              ne: "शनिबार, ०४ पुष २०८३",
+            },
+            time: { en: "4:00 PM onwards", ne: "दिउँसो ४:०० बजेदेखि" },
+            venue: {
+              en: "Kankeshwari Temple, Kankeshwari Marg, Kathmandu",
+              ne: "कंगः अजिमा मन्दिर, कन्केश्वरी मार्ग, काठमाडौँ",
+            },
+            map: "https://www.google.com/maps/place/Kankeshwari+Temple/@27.707168,85.302691,17z/data=!3m1!4b1!4m6!3m5!1s0x39eb18f785104af9:0x7e6a4c1a67d52787!8m2!3d27.707168!4d85.302691!16s%2Fg%2F1tjtgpdb?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+          },
+        ],
+      };
+      const L = {
+        en: {
+          tap: "Open invitation",
+          greet: "Wedding Invitation",
+          title: "Subha Bibaha",
+          bless: "We request the blessings of your presence",
+          photo: "Add your couple photo",
+          cdT: "Countdown to the big day",
+          d: "Days",
+          h: "Hours",
+          m: "Minutes",
+          s: "Seconds",
+          map: "View map",
+          bride: "Bride",
+          groom: "Groom",
+          together: "With the blessings of both families",
+          tb: "We cordially invite you to grace us with your presence.",
+          fam: "Whole Khadgi family",
+        },
+        ne: {
+          tap: "निमन्त्रणा खोल्नुहोस्",
+          greet: "विवाहको निमन्त्रणा",
+          title: "शुभ विवाह",
+          bless: "हजुरको शुभ आशीर्वादको प्रतीक्षामा",
+          photo: "जोडीको फोटो राख्नुहोस्",
+          cdT: "शुभ घडी आउन बाँकी",
+          d: "दिन",
+          h: "घण्टा",
+          m: "मिनेट",
+          s: "सेकेन्ड",
+          map: "नक्सा हेर्नुहोस्",
+          bride: "हाम्री आयुष्मती सुपुत्री",
+          groom: "हाम्री आयुष्मती सुपुत्री",
+          together: "दुवै परिवारको आशीर्वादसहित",
+          tb: "यहाँको सुखद् उपस्थितिको लागि हार्दिक निमन्त्रणा गर्दछौं।",
+          fam: "सम्पूर्ण खड्गी परिवार",
+        },
+      };
+      /* ================================================= */
+      let lang = "ne",
+        opened = false;
+      const $ = (s) => document.querySelector(s),
+        nl = (s) => s.replace(/\n/g, "<br>");
+      const digits = (n) =>
+        lang === "ne" ? String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[d]) : n;
+
+      function render() {
+        const t = L[lang],
+          g = (o) => o[lang];
+        document.documentElement.lang = lang;
+        $("#lang").textContent = lang === "ne" ? "EN" : "नेपाली";
+        $("#openBtn").textContent = t.tap;
+        $("#winTitle").textContent = t.greet;
+        $("#app").innerHTML = `
+  <div class="band"></div>
+  <section class="hero">
+    <div class="gn"><img src="${GANESH}" alt="Ganesh"></div>
+    <div class="small gold" style="margin-top:18px">॥ श्री गणेशाय नमः ॥</div>
+    <h1>${t.title}</h1>
+    <div class="names">${g(C.groom)}<span class="amp">
+	&#10084;
+</span>${g(C.bride)}</div>
+    <div class="small">${t.bless}</div>
+    <div class="sk l"><img src="${LAMP0}" alt=""><div class="fl"><b></b><i></i></div></div>
+    <div class="sk r"><img src="${LAMP1}" alt=""><div class="fl"><b></b><i></i></div></div>
+    <div class="hint">⌄</div>
+  </section>
+  <div class="band"></div>
+  <section class="alt">
+    <div class="pf${C.photo ? " has" : ""}">${C.photo ? `<img src="${C.photo}" alt="">` : t.photo}</div>
+    <div class="orn"></div>
+    <p class="small">${t.together}</p>
+    <p class="small gold" style="margin-top:6px">${g(C.sambat)}</p>
+  </section>
+  
+  <div class="band"></div>
+  <section class="alt">
+    <div class="frame">  <div class="medium gold">${t.groom}</div>
+      <div class="names" style="margin:2px 0">${g(C.groom)}</div>
+      <p class="medium">${nl(g(C.groomFam))}</p>
+      <div class="medium gold">${t.bride}</div>
+      <div class="names" style="margin:2px 0">${g(C.bride)}</div>
+      <p class="medium">${nl(g(C.brideFam))}</p>
+      <h2 class="h2 gold">${t.title}</h2>
+    </div>
+  </section>
+  <section>
+    ${C.events.map((e) => `<div class="ev rv"><h3>${g(e.title)}</h3><p>${g(e.date)}</p><p>${g(e.time)}</p><p class="small">${g(e.venue)}</p><a class="btn" target="_blank" href="${e.map}">${t.map}</a></div>`).join("")}
+  </section>
+  <div class="band"></div>
+  <footer>${t.tb}<br><span class="gold">${t.fam}</span></footer>`;
+        observe();
+        tick();
+        if (opened)
+          document
+            .querySelectorAll(".sk")
+            .forEach((k) => k.classList.add("in", "now"));
+      }
+      function tick() {
+        const el = [0, 1, 2, 3].map((i) => $("#cd" + i));
+        if (!el[0]) return;
+        const s = Math.max(
+          0,
+          Math.floor((new Date(C.date) - Date.now()) / 1000),
+        );
+        [
+          Math.floor(s / 86400),
+          Math.floor((s % 86400) / 3600),
+          Math.floor((s % 3600) / 60),
+          s % 60,
+        ].forEach(
+          (n, i) => (el[i].textContent = digits(String(n).padStart(2, "0"))),
+        );
+      }
+      setInterval(tick, 1000);
+      function observe() {
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.15 },
+        );
+        document.querySelectorAll(".rv").forEach((n) => io.observe(n));
+      }
+      $("#lang").onclick = () => {
+        lang = lang === "ne" ? "en" : "ne";
+        render();
+      };
+      const pc = ["#f2a93b", "#e8742c", "#f4a6a0", "#f7c948", "#d9534f"];
+      for (let i = 0; i < 16; i++) {
+        /* number of petals; they stay in the side margins of the card */
+        const side = i % 2,
+          p = document.createElement("span");
+        p.className = "pt";
+        const x = side ? 84 + Math.random() * 13 : 1 + Math.random() * 13,
+          dx = ((6 + Math.random() * 24) * (side ? -1 : 1)) | 0;
+        p.style.cssText = `left:${x}%;background:${pc[i % 5]};--dx:${dx}px;animation-duration:${10 + Math.random() * 7}s;animation-delay:${-Math.random() * 14}s`;
+        $("#sp").appendChild(p);
+      }
+      addEventListener(
+        "scroll",
+        () => {
+          $("#sp").style.opacity = Math.max(
+            0,
+            1 - scrollY / (innerHeight * 0.5),
+          );
+        },
+        { passive: true },
+      ); /* petals vanish once you scroll past the first screen */
+      /* ---- sound ---- */
+      let AC,
+        master,
+        aud,
+        muted = false;
+      function bell(f, at, v) {
+        const t = AC.currentTime + at;
+        [
+          [1, 0.5],
+          [2.76, 0.26],
+          [5.4, 0.14],
+          [8.93, 0.07],
+        ].forEach(([r, a]) => {
+          const o = AC.createOscillator(),
+            g = AC.createGain();
+          o.frequency.value = f * r;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(a * v, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 4.5);
+          o.connect(g);
+          g.connect(master);
+          o.start(t);
+          o.stop(t + 4.6);
+        });
+      }
+      function startSound() {
+        if (C.music) {
+          aud = new Audio(C.music);
+          aud.loop = true;
+          aud.volume = 0.6;
+          aud.play().catch(() => {});
+          return;
+        }
+        AC = new (window.AudioContext || window.webkitAudioContext)();
+        master = AC.createGain();
+        master.gain.value = 0.6;
+        master.connect(AC.destination);
+        [110, 165, 220].forEach((f, i) => {
+          const o = AC.createOscillator(),
+            g = AC.createGain();
+          o.frequency.value = f + i * 0.3;
+          g.gain.setValueAtTime(0, AC.currentTime);
+          g.gain.linearRampToValueAtTime(0.03, AC.currentTime + 6);
+          o.connect(g);
+          g.connect(master);
+          o.start();
+        });
+        bell(392, 0, 0.5);
+        bell(523, 4.4, 0.7);
+        bell(784, 4.7, 0.4);
+        const sc = [523, 587, 659, 784, 880];
+        setInterval(() => bell(sc[(Math.random() * 5) | 0], 0, 0.18), 7000);
+      }
+      document.querySelectorAll(".mimg").forEach((i) => (i.src = MAND));
+      document.documentElement.style.setProperty(
+        "--lotus",
+        "url(" + LOTUS + ")",
+      );
+      const rotEl = document.querySelector(".slow");
+      let ang = 0,
+        mode = 0,
+        A0,
+        A1,
+        T0,
+        last = performance.now();
+      (function rot(n) {
+        const dt = (n - last) / 1000;
+        last = n;
+        if (mode === 0) ang += dt * 4.5; /* slow idle turn while grey */
+        else if (mode === 1) {
+          let p = Math.min(1, (n - T0) / 4400);
+          p = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          ang = A0 + (A1 - A0) * p;
+          if (p >= 1) mode = 2;
+        }
+        rotEl.style.transform = "rotate(" + ang + "deg)";
+        if (mode < 2) requestAnimationFrame(rot);
+      })(last);
+      function bloom() {
+        /* colour spreads outward from the centre lotus */
+        const c = document.querySelector(".c"),
+          t0 = performance.now(),
+          D = 4400;
+        (function f(n) {
+          let p = Math.min(1, (n - t0) / D);
+          p = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          c.style.setProperty("--r", -14 + 114 * p + "%");
+          if (p < 1) requestAnimationFrame(f);
+        })(t0);
+      }
+      $("#openBtn").onclick = () => {
+        startSound();
+        $("#openBtn").classList.add("fade");
+        $("#winTitle").classList.add("fade");
+        A0 = ang;
+        A1 = Math.ceil((A0 + 170) / 360) * 360;
+        T0 = performance.now();
+        mode = 1; /* spin to the next upright position */
+        bloom();
+        setTimeout(
+          () => document.querySelector(".glow").classList.add("on"),
+          3200,
+        );
+        setTimeout(() => {
+          document.querySelector(".mw").classList.add("zoom");
+          $("#intro").classList.add("out");
+          document.body.classList.remove("lock");
+        }, 4600);
+        setTimeout(() => {
+          opened = true;
+          document
+            .querySelectorAll(".sk")
+            .forEach((k) => k.classList.add("in"));
+        }, 5300);
+        setTimeout(() => ($("#intro").style.display = "none"), 6400);
+      };
+      render();
+    </script>
+  </body>
+</html>
